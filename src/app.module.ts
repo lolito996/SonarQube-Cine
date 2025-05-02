@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { StudentsModule } from './students/students.module';
 import { CommonsModule } from './commons/commons.module';
 import { SeedModule } from './seed/seed.module';
 import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -17,12 +17,12 @@ import { AuthModule } from './auth/auth.module';
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       autoLoadEntities: true,
-      synchronize: true //Solo usarla en ambientes bajos, en producción hacer migraciones
+      synchronize: true 
     }),
-    StudentsModule,
     CommonsModule,
     SeedModule,
-    AuthModule
+    UsersModule,
+    AuthModule,
   ],
   controllers: [],
   providers: [],

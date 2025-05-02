@@ -2,7 +2,7 @@ import { BadRequestException, CanActivate, ExecutionContext, ForbiddenException,
 import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import { META_ROLES } from 'src/auth/decorators/role-protected/role-protected.decorator';
-import { User } from 'src/auth/entities/user.entity';
+import { User } from 'src/users/entities/user.entity';
 
 @Injectable()
 export class UserRoleGuard implements CanActivate {
@@ -22,14 +22,13 @@ export class UserRoleGuard implements CanActivate {
     const user = request.user as User;
     if(!user)  new BadRequestException('User not found in request');
 
-    const hasValidRole = user.roles.some(role=> validRoles.includes(role));
+    const userRoles = Array.isArray(user.role) ? user.role : [user.role];
+    const hasValidRole = userRoles.some(role => validRoles.includes(role));
 
     if(hasValidRole)return true;
 
     throw new ForbiddenException(`User ${user.email} need a valid role: [${validRoles}]`)
      
-
-    console.log("🚀 ~ UserRoleGuard ~ validRoles:", validRoles)
     
     return true;
   }

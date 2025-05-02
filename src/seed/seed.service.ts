@@ -1,25 +1,30 @@
 import { Injectable } from '@nestjs/common';
-import { StudentsService } from '../students/students.service';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from 'src/users/entities/user.entity';
 import { initialData } from './data/seed.data';
-import { Student } from 'src/students/entities/student.entity';
 
 @Injectable()
 export class SeedService {
-  constructor(private readonly studentService:StudentsService){}
-  async runSeed() {
-    await this.insertNewStudents();
-    return 'SEED EXECUTED';
-  }
-  async insertNewStudents(){
-    await this.studentService.deleteAllStudents();
-    const students= initialData.students;
-    const insertPromsises: Promise<Student | undefined>[] = [];
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+  ) {}
 
-    students.forEach(student=>{
-      insertPromsises.push(this.studentService.create(student));
-    });
-    await Promise.all(insertPromsises);
-    return true;
+  async executeSeed() {
+    await this.insertUsers();
+    return 'Seed executed successfully';
   }
 
+  private async insertUsers() {
+    const users = initialData.users;
+
+    for (const user of users) {
+      const exists = await this.userRepository.findOneBy({ cedula: user.cedula });
+      if (!exists) {
+        const newUser = this.userRepository.create(user);
+        await this.userRepository.save(newUser);
+      }
+    }
+  }
 }
