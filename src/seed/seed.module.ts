@@ -1,11 +1,16 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { SeedService } from './seed.service';
 import { SeedController } from './seed.controller';
-import { StudentsModule } from 'src/students/students.module';
+import { UsersModule } from 'src/users/users.module';
+import { User } from 'src/users/entities/user.entity';
 
 @Module({
-  controllers: [SeedController],
+  imports: [
+    TypeOrmModule.forFeature([User]), // Importa la entidad User
+    UsersModule, // Importa el módulo de usuarios
+  ],
   providers: [SeedService],
-  imports:[StudentsModule]
+  controllers: [SeedController],
 })
 export class SeedModule {}

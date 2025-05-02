@@ -1,177 +1,83 @@
-import { Grade } from "src/students/entities/grade.entity";
-
-interface SeedStudent{
-
-        name:string;
-        age: number;
-        email: string;
-        subjects: string[];
-        gender: 'Male' | 'Female' | 'Other';
-        nickname?:string;
-        grades: Grade[];
+interface SeedUser {
+    name: string;
+    email: string;
+    cedula: string;
+    password: string;
+    username: string;
+    role: 'admin' | 'seller' | 'client';
 }
 
-
-
 interface SeedData {
-    students: SeedStudent[];
+    users: SeedUser[];
 }
 
 export const initialData: SeedData = {
-    students: [
+    users: [
         {
-            name: "Gus",
-            age: 33,
-            email: "gus@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Male",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
+            name: "Admin User",
+            email: "admin@example.com",
+            cedula: "1000000001",
+            username: "adminuser",
+            password: "admin123", 
+            role: "admin",
+        },
+        // Sellers
+        {
+            name: "Seller One",
+            email: "seller1@example.com",
+            cedula: "1000000002",
+            username: "sellerone",
+            password: "seller123",
+            role: "seller",
         },
         {
-            name: "Valentina",
-            age: 21,
-            email: "valentina@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Female",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
+            name: "Seller Two",
+            email: "seller2@example.com",
+            cedula: "1000000003",
+            username: "sellertwo",
+            password: "seller123",
+            role: "seller",
+        },
+        // Clients
+        {
+            name: "Client One",
+            email: "client1@example.com",
+            cedula: "1000000004",
+            username: "clientone",
+            password: "client123",
+            role: "client",
         },
         {
-            name: "Alejandro",
-            age: 20,
-            email: "alejandro@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Male",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
+            name: "Client Two",
+            email: "client2@example.com",
+            cedula: "1000000005",
+            username: "clienttwo",
+            password: "client123",
+            role: "client",
         },
         {
-            name: "Daniela",
-            age: 22,
-            email: "daniela@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Female",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
+            name: "Client Three",
+            email: "client3@example.com",
+            cedula: "1000000006",
+            username: "clientthree",
+            password: "client123",
+            role: "client",
         },
         {
-            name: "Samuel",
-            age: 23,
-            email: "samuel@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Male",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
+            name: "Client Four",
+            email: "client4@example.com",
+            cedula: "1000000007",
+            username: "clientfour",
+            password: "client123",
+            role: "client",
         },
         {
-            name: "Isabella",
-            age: 20,
-            email: "isabella@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Female",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
+            name: "Client Five",
+            email: "client5@example.com",
+            cedula: "1000000008",
+            username: "clientfive",
+            password: "client123",
+            role: "client",
         },
-        {
-            name: "Jonathan",
-            age: 21,
-            email: "jonathan@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Male",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
-        },
-        {
-            name: "Leidy",
-            age: 22,
-            email: "leidy@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Female",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
-        },
-        {
-            name: "Miguel",
-            age: 20,
-            email: "miguel@gmail.com",
-            subjects: ["math", "P.E"],
-            gender: "Male",
-            grades: [
-                {
-                    subject: "P.E",
-                    grade: 4.2
-                },
-                {
-                    subject: "Math",
-                    grade: 4.2 
-                }
-            ]
-        },
-
-    ]
-}
+    ],
+};
