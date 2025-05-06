@@ -11,9 +11,9 @@ import { UsersModule } from './users/users.module';
     ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      url: 'postgresql://postgres:KlwvXklhgZEHYNYmTzCcvgTBYyQPGvHP@maglev.proxy.rlwy.net:56847/railway',
-      synchronize: true,
-      autoLoadEntities: true
+      url: process.env.DATABASE_URL,
+      synchronize: false,
+      autoLoadEntities: false
     }),
     CommonsModule,
     SeedModule,
